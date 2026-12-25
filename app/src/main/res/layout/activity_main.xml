@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pembe_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- BAŞLIK -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_baslik"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingTop="64dp"
+            android:paddingRight="24dp"
+            android:paddingBottom="64dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kim Ne Yedi?"
+                android:textColor="@color/pembe_yazi"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Hesabı yediğin kadar öde."
+                android:textColor="@color/pembe_soluk"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/adim1"
+            style="@style/Kart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-36dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textView"
+                style="@style/AdimBaslik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kimler yedi?" />
+
+            <TextView
+                style="@style/AdimAciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Masadaki herkesin adını ekle." />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/edtKim"
+                    style="@style/Girdi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:layout_weight="1"
+                    android:hint="İsim"
+                    android:inputType="text"
+                    android:maxLines="1" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnEkle"
+                    style="@style/Dugme.Ana"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="0dp"
+                    android:paddingLeft="22dp"
+                    android:paddingRight="22dp"
+                    android:text="Ekle" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtIsimListe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_isim_liste"
+                android:fontFamily="sans-serif-medium"
+                android:hint="Henüz kimse eklenmedi"
+                android:lineSpacingExtra="10dp"
+                android:minHeight="64dp"
+                android:paddingLeft="20dp"
+                android:paddingTop="16dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="16dp"
+                android:textColor="@color/pembe_yazi"
+                android:textColorHint="@color/pembe_soluk"
+                android:textSize="17sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnIleri"
+                style="@style/Dugme.Ana"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="İlerle" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnGecmisAnaEkran"
+                style="@style/Dugme.Ikincil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Geçmiş" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnTarihAra"
+                style="@style/Dugme.Ikincil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Tarihe göre ara" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/adim2"
+            style="@style/Kart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-36dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/AdimBaslik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Yemekler" />
+
+            <TextView
+                style="@style/AdimAciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Yemeği ekle, sonra kimlerin yediğini işaretle." />
+
+            <EditText
+                android:id="@+id/edtYemek"
+                style="@style/Girdi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Yemek adı"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <EditText
+                android:id="@+id/edtFiyat"
+                style="@style/Girdi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Fiyat (₺)"
+                android:inputType="numberDecimal"
+                android:maxLines="1" />
+            <CheckBox
+                android:id="@+id/chkKisiBasi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Kişi başı fiyat (bölünmesin)" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnYemekEkle"
+                style="@style/Dugme.Ikincil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Yemek ekle" />
+
+            <LinearLayout
+                android:id="@+id/layoutYemekler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnGeri1"
+                    style="@style/Dugme.Ikincil"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="6dp"
+                    android:layout_weight="1"
+                    android:text="Geri" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnIleri2"
+                    style="@style/Dugme.Ana"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:layout_weight="1"
+                    android:text="İlerle" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/adim3"
+            style="@style/Kart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-36dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/AdimBaslik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hesap" />
+
+            <TextView
+                style="@style/AdimAciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bahşiş yüzdesini yaz, herkesin payını gör." />
+
+            <EditText
+                android:id="@+id/edtBahsis"
+                style="@style/Girdi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Bahşiş yüzdesi (örn. 10)"
+                android:inputType="numberDecimal"
+                android:maxLines="1" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnHesapla"
+                style="@style/Dugme.Ana"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hesapla" />
+
+            <LinearLayout
+                android:id="@+id/layoutSonuc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnKaydet"
+                style="@style/Dugme.Ikincil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Kaydet" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnMesaj"
+                style="@style/Dugme.Ikincil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mesaj yaz (EVREN)" />
+
+            <TextView
+                android:id="@+id/txtMesaj"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="#3D2530"
+                android:textStyle="bold"
+                android:textIsSelectable="true"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnGeri3"
+                    style="@style/Dugme.Ikincil"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="6dp"
+                    android:layout_weight="1"
+                    android:text="Geri" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnIleri3"
+                    style="@style/Dugme.Ana"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:layout_weight="1"
+                    android:text="Geçmiş" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/adim4"
+            style="@style/Kart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-36dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/AdimBaslik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Geçmiş hesaplar" />
+
+            <TextView
+                style="@style/AdimAciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kaydettiklerin en yeniden eskiye sıralanır." />
+
+            <LinearLayout
+                android:id="@+id/layoutHesaplar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnYeniHesap"
+                style="@style/Dugme.Ana"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Yeni hesap" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnGeri4"
+                    style="@style/Dugme.Ikincil"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="6dp"
+                    android:layout_weight="1"
+                    android:text="Geri" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSifirla"
+                    style="@style/Dugme.Ana"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:layout_weight="1"
+                    android:text="Sıfırla" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

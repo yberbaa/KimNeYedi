@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pembe_bg">#FFF6F9</color>
+    <color name="pembe_acik">#FDE7EE</color>
+    <color name="pembe_orta">#F8C8D8</color>
+    <color name="pembe_koyu">#D14D7A</color>
+    <color name="pembe_yazi">#3D2530</color>
+    <color name="pembe_soluk">#8A6575</color>
+    <color name="pembe_cizgi">#F3D5DF</color>
+</resources>
